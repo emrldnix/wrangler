@@ -30,7 +30,7 @@ jobs:
         if: runner.os == 'Linux'
         with:
           hatchet-protocol: rampage
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
         with:
           nix_path: nixpkgs=channel:nixpkgs-unstable
       - name: Install packages
