@@ -1,5 +1,5 @@
 import ./generic.nix {
-  version = "4.172.1";
-  hash = "sha256-333NoO1op00yQUOPQw8juewq/e1/75z6Ec867pnba/A=";
-  pnpmDepsHash = "sha256-PyowE/pY9ruH4egLi26uqlx3L7xzsATFw1yiOJ5ALgQ=";
+  version = "4.173.1";
+  hash = "sha256-uIxwfmNHolZKMW9ThVo2LVoIBVuxBmst3RRj+5TgnHE=";
+  pnpmDepsHash = "sha256-mKPd9sR4Y/njS8Lj0SwrVM4SGULcbsLfbhYUdhBjmgQ=";
 }
