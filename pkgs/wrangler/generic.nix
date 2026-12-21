@@ -11,7 +11,7 @@
   cacert,
   fetchFromGitHub,
   fetchPnpmDeps,
-  pnpm_10,
+  pnpm_12,
   pnpmConfigHook,
   autoPatchelfHook,
   llvmPackages,
@@ -40,7 +40,7 @@ let
     inherit tag hash;
   };
 
-  pnpm = pnpm_10;
+  pnpm = pnpm_12;
 
   pnpmDeps =
     (fetchPnpmDeps {
@@ -89,6 +89,12 @@ stdenv.mkDerivation {
     meta
     ;
 
+  postPatch = ''
+    # Wrangler doesn't use kerberos
+    substituteInPlace pnpm-workspace.yaml \
+      --replace-fail "kerberos: true" "kerberos: false"
+  '';
+
   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
     NODE_OPTIONS = "--max-old-space-size=4096";
   };
@@ -105,8 +111,6 @@ stdenv.mkDerivation {
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     autoPatchelfHook
   ];
-
-  buildInputs = [ libkrb5 ];
 
   postBuild = ''
     NODE_ENV="production" pnpm --filter wrangler... run build
@@ -129,12 +133,12 @@ stdenv.mkDerivation {
   '';
 
   runtimeDependencies = [
-    (lib.getLib llvmPackages.libcxx)
-    (lib.getLib llvmPackages.libunwind)
+    llvmPackages.libcxx
+    llvmPackages.libunwind
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
-    (lib.getLib musl)
-    (lib.getLib libx11)
+    musl
+    libx11
   ];
 
   preFixup = ''
