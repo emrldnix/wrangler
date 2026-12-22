@@ -23,7 +23,6 @@
   moreutils,
 
   python3,
-  libkrb5,
 }:
 let
   # pnpm packageManager version in workers-sdk root package.json may not match nixpkgs
@@ -42,6 +41,14 @@ let
 
   pnpm = pnpm_12;
 
+  platform =
+    if stdenv.hostPlatform.isLinux then
+      "linux"
+    else if stdenv.hostPlatform.isDarwin then
+      "darwin"
+    else
+      throw "Unsupported platform";
+
   pnpmDeps =
     (fetchPnpmDeps {
       inherit
@@ -50,7 +57,7 @@ let
         src
         pnpm
         ;
-      hash = pnpmDepsHash;
+      hash = pnpmDepsHash.${platform};
       fetcherVersion = 4;
     }).overrideAttrs
       (_: {
