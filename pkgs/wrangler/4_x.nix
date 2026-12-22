@@ -1,8 +1,8 @@
 import ./generic.nix {
-  version = "4.176.2";
-  hash = "sha256-A6jIP8oZP//4NfstbDCTf4trfhPJAMDzNDbM1glZ4xM=";
+  version = "4.177.0";
+  hash = "sha256-K4zsk0VzGaaHnMQHfwyOwd14rie//IREyxzJkL2PxRo=";
   pnpmDepsHash = {
-    linux = "sha256-m/M9calvCSfonNbm6XD8pNxGIVkRS1qmYdUNtrOwHmM=";
+    linux = "sha256-uUsOg6/qMvJgWF6eT37oRnJH5f/EYi4NGPMV2uNuaNc=";
     darwin = "sha256-W3padpm61ayO/7C/ROUdZCMtEFdfMlwdlamOqRMKdrw=";
   };
 }
